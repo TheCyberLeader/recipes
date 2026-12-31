@@ -1,0 +1,66 @@
+# Once a week, opens an issue assigned to the repo owner when GitHub has new
+# code scanning or Dependabot alerts. This repo is public, so the issue only
+# gives counts and links. Only people with access can open the links.
+# Leaked secrets are left out on purpose. GitHub emails those privately.
+name: Security alerts
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # Mondays, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  security-events: read
+  vulnerability-alerts: read
+
+concurrency: security-alerts
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or update the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GH_REPO/security"
+          if code=$(gh api --paginate "repos/$GH_REPO/code-scanning/alerts?state=open&per_page=100" --jq '.[] | "c\(.number)"' 2>err.txt); then
+            scan=$(wc -w <<<"$code")
+          else
+            grep -qi "no analysis found" err.txt || { cat err.txt >&2; exit 1; }
+            code="" scan="not set up"
+          fi
+          deps=$(gh api --paginate "repos/$GH_REPO/dependabot/alerts?state=open&per_page=100" --jq '.[] | "d\(.number)"')
+          current=$(printf '%s\n' $code $deps | sed '/^$/d' | sort)
+
+          # The latest issue remembers which alerts were already reported.
+          gh label create security-alerts --color B60205 --description "Opened by the Security alerts workflow" --force
+          issue=$(gh issue list --label security-alerts --state all --limit 1 --json number,state,body --jq '.[0] // empty')
+          number=$(jq -r '.number // empty' <<<"$issue")
+          state=$(jq -r '.state // empty' <<<"$issue")
+          known=$(jq -r '.body // empty' <<<"$issue" | tr -d '\r' | sed -n 's/^<!-- alerts:\(.*\)-->$/\1/p' | tr ' ' '\n' | sed '/^$/d' | sort)
+          new=$(comm -13 <(printf '%s\n' "$known") <(printf '%s\n' "$current") | sed '/^$/d')
+
+          printf '%s\n' \
+            "Open alerts in this repo:" "" \
+            "- Code scanning: $scan ([view]($url/code-scanning))" \
+            "- Dependabot: $(wc -w <<<"$deps") ([view]($url/dependabot))" "" \
+            "Please keep the details out of this public issue." "" \
+            "<!-- alerts: $(tr '\n' ' ' <<<"$current")-->" > body.md
+
+          if [ -n "$new" ] && [ "$state" = OPEN ]; then
+            gh issue edit "$number" --body-file body.md
+            gh issue comment "$number" --body "@$OWNER, new alerts since the last check: $(wc -w <<<"$new")."
+          elif [ -n "$new" ]; then
+            gh issue create --title "Security alerts need review" --label security-alerts --assignee "$OWNER" --body-file body.md
+          elif [ -n "$number" ] && [ "$current" != "$known" ]; then
+            gh issue edit "$number" --body-file body.md
+          fi
+          if [ -z "$current" ] && [ "$state" = OPEN ]; then
+            gh issue close "$number" --comment "All alerts are resolved."
+          fi
