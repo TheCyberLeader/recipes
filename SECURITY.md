@@ -7,7 +7,15 @@ Even for a personal recipe webapp, secure-by-default practices are a baseline ex
 
 ## Reporting a Vulnerability or Security Concern
 
-If you spot a security issue, open a [GitHub Issue](https://github.com/TheCyberLeader/recipes/issues) with the label `security`.
+Please **do not** open a public GitHub issue for security vulnerabilities.
+
+Report them privately using GitHub's built-in security advisory feature:
+
+1. Go to the **Security** tab of this repository
+2. Click **"Report a vulnerability"**
+3. Describe the issue, steps to reproduce, and potential impact
+
+I'll respond as soon as possible and work with you on a fix before any public disclosure.
 
 No sensitive data is processed by this app, but all reports are taken seriously.
 
