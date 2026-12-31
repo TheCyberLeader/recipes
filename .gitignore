@@ -1,1 +1,12 @@
 .DS_Store
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*.local
+
+node_modules/

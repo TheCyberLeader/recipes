@@ -57,11 +57,13 @@ A curated collection of tried and true favorite recipes, organized and formatted
 - [Micro Chop Kale Salad](sides/micro-chop-kale-salad.md)
 - [Quinoa Tabbouleh](sides/quinoa-tabbouleh.md)
 - [Lebanese Tabbouleh Salad](sides/lebanese-tabbouleh.md)
+- [Protein Cornbread](sides/protein-cornbread.md)
 - [Adas Bil Hamod (Lebanese Lentil & Lemon Soup)](vegetarian/adas-bil-hamod.md)
 - [Protein Pizza](vegetarian/protein-pizza.md)
 
 ### 🧆 Appetizers
 - [Lebanese Hummus](appetizers/lebanese-hummus.md)
+- [Buffalo Wings](appetizers/buffalo-wings.md)
 
 ### 🥞 Breakfast
 - [Good Old-Fashioned Pancakes](breakfast/pancakes.md)
@@ -72,8 +74,6 @@ A curated collection of tried and true favorite recipes, organized and formatted
 - [Italian Ricotta Cookies](desserts/ricotta-cookies.md)
 - [Spritz Cookies](desserts/spritz-cookies.md)
 - [Banana Bread](desserts/banana-bread.md)
-- [Buffalo Wings](desserts/buffalo-wings.md)
-- [Protein Cornbread](desserts/protein-cornbread.md)
 
 ## 🏷️ Search by Tag
 

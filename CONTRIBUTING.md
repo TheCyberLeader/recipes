@@ -34,25 +34,19 @@ chore: update dependencies (#21)
 
 ---
 
-### 2. Committing to Main
+### 2. All Changes Require a Branch and Pull Request
 
-Small, low-risk changes can be committed directly to `main` with a clear, descriptive commit message:
-
-- Recipe additions or corrections
-- Typo and formatting fixes
-- Minor CSS tweaks
-- Documentation updates
+`main` is protected. **All changes, including small fixes, recipe additions, and documentation updates, must go through a branch and Pull Request.**
 
 ---
 
-### 3. Feature Branches and Pull Requests
+### 3. Branch and Pull Request Workflow
 
-Large or risky changes **must** use a feature branch and go through a Pull Request before merging to `main`:
-
-- New webapp features (shopping list, nutrition display, servings scaler)
-- JavaScript refactors or architecture changes
-- Changes to how recipe data is parsed or loaded
-- Any change touching multiple files at once
+1. Create a branch following the naming conventions below
+2. Make your changes and commit with a signed commit referencing the issue number
+3. Push the branch and open a Pull Request
+4. Squash and merge the PR, the only merge method `main` allows
+5. Delete the branch after merging
 
 ---
 
@@ -120,7 +114,7 @@ The webapp lives in `docs/` and is served via GitHub Pages. Changes here affect 
 
 **Before changing webapp code:**
 - Open an Issue describing the change
-- For anything beyond a small fix, use a feature branch
+- Use a branch and Pull Request
 - Test locally by opening `docs/index.html` in a browser before pushing
 - Check that existing recipes still load and display correctly
 
@@ -149,7 +143,7 @@ When using Claude Code (or any AI tool) on this project, the tool must always:
 - Convert or refactor **one file at a time**, showing each change before applying
 - **Never apply multiple changes in bulk** without review
 - Create GitHub Issues for all changes
-- Use branches for large changes
+- Always use a branch and Pull Request, never a direct commit to `main`
 
 **No change should be applied to the codebase without the developer reviewing and explicitly approving it first.** This applies to all operations — creates, edits, deletes, and refactors.
 
