@@ -1,9 +1,10 @@
 # License Notice
 
 Marie Wang's original work in this repository is available under the
-[MIT License](LICENSE).
+[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+License](LICENSE).
 
-The MIT License does **not** cover material that belongs to others:
+That license does **not** cover material that belongs to others:
 
 - Recipes credited to someone else, including the Buffalo Wings recipe by Nagi
   of RecipeTin Eats

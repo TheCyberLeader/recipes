@@ -45,7 +45,7 @@ chore: update dependencies (#21)
 1. Create a branch following the naming conventions below
 2. Make your changes and commit with a signed commit referencing the issue number
 3. Push the branch and open a Pull Request
-4. Merge the PR with squash or rebase, since `main` requires a linear history
+4. Squash and merge the PR, the only merge method `main` allows
 5. Delete the branch after merging
 
 ---
